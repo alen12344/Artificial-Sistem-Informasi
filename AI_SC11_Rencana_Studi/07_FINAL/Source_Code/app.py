@@ -13,9 +13,10 @@ import os
 import sys
 
 # Tambahkan path lokal agar module dapat di-import
-current_dir = os.path.dirname(os.path.abspath(__file__))
-if current_dir not in sys.path:
-    sys.path.append(current_dir)
+if "__file__" in globals():
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    if current_dir not in sys.path:
+        sys.path.append(current_dir)
 
 try:
     from academic_advisor import (
